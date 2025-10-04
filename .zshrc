@@ -45,4 +45,5 @@ alias ss='grim -g "$(slurp)" ~/pictures/.screenshot.png'
 alias in='~/.local/bin/zoom-in'
 alias ni='~/.local/bin/zoom-out'
 alias res='~/.local/bin/zoom-reset'
+alias config='/usr/bin/git --git-dir=$HOME/.dotfiles/ --work-tree=$HOME'
 
