@@ -1,0 +1,60 @@
+{
+  "layer": "top",
+	"modules-left": ["pulseaudio", "custom/disk", "hyprland/workspaces", "hyprland/window"],
+  "modules-center": ["custom/clock"],
+	"modules-right": ["mpd", "network", "battery"],
+  "hyprland/workspaces": {
+    "on-click": "hyprctl dispatch workspace e+1"
+  },
+  "hyprland/window": {
+    "max-length": 60,
+    "separate-outputs": false
+  },
+	"battery": {
+		"format": "{capacity}% {icon}",
+		"format-icons": ["󱊡", "󱊢", "󱊣"]
+	},
+	"custom/clock": {
+		"exec": "date '+%A, %B %-d %-I:%M %p'",
+    "interval": 1,
+    "return-type": "string",
+    "tooltip": false
+	},
+  "pulseaudio": {
+    "format": " {volume}%",
+    "format-muted": "  muted",
+    "on-click": "pavucontrol"
+  },
+  "network": {
+    "interface": "wlp0s20f3",
+    "interval": 5,
+    "format-wifi": "{icon} {essid}",
+    "format-disconnected": "{icon}",
+    "format-icons": {
+      "wifi": [
+      "󰤯 ",
+      "󰤟 ",
+      "󰤢 ",
+      "󰤥 ",
+      "󰤨 "
+    ],
+    "disconnected": "󰤯 "
+    }
+  }, 
+  "mpd": {
+    "host": "127.0.0.1",
+    "port": 6600,
+    "interval": 2,
+    "max-length": 60,
+
+    "format": "Now playing: {title} — {artist}",
+    "format-paused": "Now playing: — (stopped)",
+
+    "on-click": "~/.local/bin/toggle-music-popup"
+  },
+  "custom/disk": {
+    "format": "{}",
+    "exec": "df -BG --output=used,size / | tail -1 | awk '{print $1\"/\"$2}'",
+    "interval": 60
+  }
+}
